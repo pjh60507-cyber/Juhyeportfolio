@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JH.Selected Visuals</title>
+<meta name="claude:search" content="박주혜 디자이너의 포트폴리오 웹사이트. 어두운 배경 위에 앨범 아트, 브랜딩, 패키지, 모션 작업을 카드로 모아 보여주고, 카드를 누르면 작업 상세 페이지로 넘어간다. 선으로 된 모션 그래픽 히어로, 카테고리 필터, About 페이지가 있는 디자인 포트폴리오.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ── 간격 체계: 모든 페이지가 이 값만 씀 ── */
+:root{
+  --bg:#171717; --ink:#ededed; --sub:#9a9a9a; --line:#333; --red:#f05a4f;
+  --gut:clamp(20px,3.4vw,64px);   /* 화면 좌우 여백 */
+  --gap:16px;                     /* 이미지 사이 간격 */
+  --sec:clamp(96px,9vw,160px);    /* 섹션 사이 간격 */
+  --aside:360px;                  /* 오른쪽 글 칼럼 폭 */
+  --cardh:clamp(220px,32vw,600px);/* 메인 카드 높이 (모든 줄 동일) */
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+img,video{display:block;width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{padding-inline:var(--gut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:28px var(--gut)}
+.logo{color:var(--red);font-weight:700;font-size:20px;text-decoration:none}
+nav{display:flex;gap:32px;font-size:14px}
+nav a{color:var(--red);text-underline-offset:4px}
+nav a:first-child{text-decoration:none}
+@media (max-width:560px){nav{gap:16px;font-size:13px}}
+</style>
+<header>
+  <a class="logo" href="#home" data-go="home">Portfolio</a>
+  <nav>
+    <a href="#about" data-go="about">About</a>
+    <a href="https://www.behance.net/1a4ec13e" target="_blank" rel="noopener">Behance</a>
+    <a class="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+</header>
+
+<main id="view"></main>
+
+<style>
+.cta{text-align:center;padding:var(--sec) var(--gut)}
+.cta b{display:block;font-size:17px;letter-spacing:.02em}
+.cta p{color:var(--sub);margin:6px 0 28px;font-size:14px}
+.cta a{font-size:14px;text-underline-offset:4px}
+footer{background:#9b9b9b;color:#111;display:grid;grid-template-columns:1fr auto;gap:12px var(--gut);padding:32px var(--gut);font-size:13px}
+footer .r{text-align:right}
+footer .m{color:#3a3a3a}
+</style>
+<section class="cta">
+  <b>THOUGHTS MADE VISIBLE.</b>
+  <p>Thank you for exploring my work.</p>
+  <a class="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">CONTACT ME ↗</a>
+</section>
+<footer>
+  <div>PARK JUHYE</div><div class="r">DESIGN PORTFOLIO 2026</div>
+  <div>pjh60507@gmail.com</div><div class="r m">© 2026. ALL RIGHTS RESERVED</div>
+</footer>
+
+<style>
+/* 화면 전환: 세로 띠들이 순서대로 덮었다가 걷힘 */
+.zoom{position:fixed;z-index:50;overflow:hidden;pointer-events:none;background:#222}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 떠 있는 버튼 */
+.fab{position:fixed;z-index:30;bottom:24px;height:48px;border-radius:24px;border:1px solid #444;background:rgba(23,23,23,.85);color:var(--ink);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;font-size:14px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{border-color:var(--ink)}
+#toTop{right:var(--gut);width:48px;padding:0;font-size:18px}
+#back{left:var(--gut)}
+/* 스크롤하면 아래에서 떠오름 */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+<button class="fab" id="back" aria-label="이전 화면으로">← Back</button>
+<button class="fab" id="toTop" aria-label="맨 위로">↑</button>
+
+<style>
+/* ── 메인 ── */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap) var(--gut);align-items:center;padding:clamp(120px,12vw,170px) var(--gut) 0}
+.hero h1{margin:0;font-weight:300;font-size:clamp(48px,7.4vw,140px);line-height:.98;letter-spacing:-.01em}
+.hero p{margin:14px 0 0;font-size:clamp(16px,1.6vw,26px)}
+.hero{align-items:start}
+.hero .mo{position:relative;margin-top:clamp(60px,8vw,150px);background:var(--bg);overflow:hidden}
+.hero video{aspect-ratio:16/9;object-fit:cover;mix-blend-mode:lighten}  /* 영상 배경(더 어두움)은 사라지고 선만 보임 */
+/* 모서리 + 표시: 가로·세로 1px 선 두 개를 겹쳐서 만듦 */
+.mo i{position:absolute;width:14px;height:14px}
+.mo i::before,.mo i::after{content:"";position:absolute;background:#666}
+.mo i::before{left:0;right:0;top:50%;height:1px}
+.mo i::after{top:0;bottom:0;left:50%;width:1px}
+.mo i:nth-of-type(1){left:12px;top:12px}.mo i:nth-of-type(2){right:12px;top:12px}
+.mo i:nth-of-type(3){left:12px;bottom:12px}.mo i:nth-of-type(4){right:12px;bottom:12px}
+/* 좌우 가운데 가로선 */
+.mo b{position:absolute;top:50%;width:16%;height:1px;background:#3a3a3a}
+.mo b:nth-of-type(1){left:0}.mo b:nth-of-type(2){right:0}
+.filters{display:flex;flex-wrap:wrap;gap:12px;padding:var(--sec) var(--gut) 24px}
+.filters button{border:0;background:#fff;color:#111;padding:6px 18px;font-size:13px;min-height:36px;transition:background .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--gap);padding:0 var(--gut)}
+.card{grid-column:span var(--span);cursor:pointer;color:inherit;text-decoration:none}
+.card .ph{height:var(--h,var(--cardh));aspect-ratio:var(--ratio,auto);overflow:hidden;background:#222;position:relative}
+.card img{height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .4s}
+.card:hover img{transform:scale(1.035)}
+.card .ph::after{content:"View →";position:absolute;right:16px;bottom:14px;font-size:13px;color:#fff;opacity:0;transform:translateY(6px);transition:.3s;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.card:hover .ph::after{opacity:1;transform:none}
+.card .tx{margin-top:14px;font-size:14px;line-height:1.45}
+.card .tx b{font-weight:500;display:block}
+.card .tx span{color:var(--sub)}
+.card.soon{cursor:default}.card.soon .ph{display:grid;place-items:center;color:#666;font-size:14px;border:1px dashed #3a3a3a;background:none}
+.card.soon .ph::after{display:none}
+.card.hide{display:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.card{grid-column:span 12}.grid{gap:32px}}
+</style>
+
+<style>
+/* ── 상세 페이지 ── */
+.d-hero{position:relative;height:clamp(320px,52vw,760px);overflow:hidden}
+.d-hero img{height:100%;object-fit:cover}
+.d-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(23,23,23,.15) 0,rgba(23,23,23,0) 30%,rgba(23,23,23,0) 60%,var(--bg) 100%)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) var(--aside);gap:var(--gut);padding:var(--sec) var(--gut) 0;align-items:start}
+.intro h1{margin:0;font-size:clamp(32px,3.4vw,52px);font-weight:600;line-height:1.1}
+.intro .by{margin:8px 0 18px;font-size:14px}
+.intro .desc{max-width:620px;color:#cfcfcf}
+.meta{display:grid;grid-template-columns:96px 1fr;font-size:14px}
+.meta dt,.meta dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.meta dt{color:var(--sub)}
+.sec{padding:var(--sec) var(--gut) 0}
+.sec>h2{margin:0 0 32px;font-size:22px;font-weight:600;padding-left:12px;border-left:3px solid var(--red);line-height:1.2}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) var(--aside);gap:var(--gut);align-items:start}
+.grp+.grp{margin-top:var(--gap)}
+.grp.full{grid-template-columns:minmax(0,1fr)}
+.grp aside{font-size:14px;color:#d6d6d6;position:sticky;top:32px}
+.grp aside img{margin-top:24px}
+.grp aside.end{position:static;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+.blocks{display:grid;gap:var(--gap)}
+.blocks h3{margin:24px 0 0;font-size:16px;font-weight:600}
+.blocks h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
+.cap{margin-top:10px;font-size:13px;color:var(--sub)}
+.cap b{color:var(--ink);font-weight:600;margin-right:4px}
+.vid{position:relative;display:block;width:100%;padding:0;border:0;background:#000;overflow:hidden;aspect-ratio:16/9;cursor:pointer}
+.vid img{height:100%;object-fit:cover}
+.vid.on{cursor:default}
+.ytlink{display:inline-block;margin-top:10px;font-size:13px;color:var(--sub);text-underline-offset:4px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.tall iframe{left:50%;width:auto;aspect-ratio:9/16;transform:translateX(-50%)}  /* 쇼츠: 가운데 세로 화면 */
+.vid .note{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:rgba(0,0,0,.75);font-size:14px;color:#ddd}
+.vid .note a{color:#fff;text-underline-offset:4px}
+.vid img{transition:transform .9s}
+.vid:hover img{transform:scale(1.02)}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center}
+.vid .play span{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#111;font-size:22px;padding-left:4px}
+@media (max-width:900px){.intro,.grp{grid-template-columns:1fr}.grp aside{position:static;order:-1}}
+</style>
+
+<style>
+/* ── About ── */
+.ab-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,380px);gap:var(--gut);align-items:center;padding:clamp(140px,14vw,220px) var(--gut) 0}
+.ab-hero h1{margin:0;font-weight:400;font-size:clamp(36px,4.4vw,72px);line-height:1}
+.ab-hero p{margin:8px 0 0;font-size:clamp(16px,1.6vw,26px)}
+.ab-hero figcaption{margin-top:16px;font-size:15px;line-height:1.35}
+.ab-hero figure{margin:0}
+.ab{display:grid;grid-template-columns:240px minmax(0,1fr) auto;gap:var(--gut);border-top:1px solid var(--line);margin:var(--sec) var(--gut) 0;padding-top:32px}
+.ab+.ab{margin-top:calc(var(--sec) * .6)}
+.ab h2{margin:0;font-size:24px;font-weight:600}
+.ab .k{font-size:13px;color:var(--sub)}
+.ab h3{margin:0 0 10px;font-size:clamp(22px,2.2vw,34px);font-weight:600}
+.edu,.do{display:grid;gap:32px}
+.edu div{display:grid;grid-template-columns:200px 1fr;font-size:15px}
+.edu small{display:block;color:var(--sub);font-size:13px}
+.do a{display:grid;grid-template-columns:150px 1fr auto;align-items:baseline;gap:20px;text-decoration:none;padding-bottom:20px;border-bottom:1px solid #262626}
+.do a b{font-weight:400;font-size:clamp(18px,1.6vw,24px)}
+.do a span{font-size:14px;color:#cfcfcf}
+.do a em{font-style:normal;font-size:13px;color:var(--sub);transition:color .2s,transform .2s}
+.do a:hover em{color:var(--red);transform:translateX(4px)}
+@media (max-width:760px){.ab-hero,.ab{grid-template-columns:1fr}.ab .k{display:none}.do a{grid-template-columns:1fr auto}.do a span{grid-column:1/-1}.edu div{grid-template-columns:110px 1fr}}
+</style>
+
+<script>
+{
+/* 유튜브 영상: 직접 호스팅할 때 true로 바꾸면 페이지 안에서 재생됨
+   (claude.ai 미리보기에서는 다른 사이트를 페이지 안에 넣을 수 없어서 false → 유튜브로 이동하는 버튼) */
+/* 실제 사이트(GitHub Pages 등)에서는 페이지 안 재생, claude.ai 미리보기·내 컴퓨터에서 연 파일에서는 유튜브 새 탭으로 */
+const CAN_EMBED = location.protocol.startsWith('http') && !/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
+const INSTAGRAM = 'https://www.instagram.com/';   // ← 본인 인스타 주소로 바꾸면 메뉴와 CONTACT ME에 같이 적용
+const A = n => `assets/${n}.jpg`;
+
+/* ── 작업 데이터: 새 작업은 여기에 하나 추가하면 메인 카드와 상세 페이지가 같이 생김 ── */
+const P = [
+ {id:'lonely-eyes', title:'Lonelyeyes', year:'2026', f:'graphics', hero:'le-hero',
+  desc:'팝송 특유의 몽환적인 분위기와 라우브의 목소리가 어우러진 이 곡은 제 음악적 취향을 가장 잘 담고 있다고 느껴 선택하게 되었습니다. 곡을 반복해서 들으며 떠올린 장면은 해가 완전히 뜨지 않은 어두운 새벽, 끝없이 이어지는 길 위에서 보이지 않는 무언가를 향해 달리는 모습이었습니다. 무언가를 간절히 원하며 달려왔지만, 정작 내가 무엇을 원하는지는 알지 못하는 상태를 표현하고자 했습니다.',
+  meta:[['Year','2026'],['Category','Album Art'],['Type','개인 작업'],['Tools','Photoshop · Illustrator']],
+  sec:[
+   {h:'Design Process', g:[{t:'제가 선택한 곡은 Lauv의 앨범 <i>How I’m Feeling</i>의 3번 트랙 「Lonely Eyes」입니다. 곡의 테이스팅을 통해서 느낀 것들을 바탕으로 여러 시안을 뽑아 보았습니다. 이 중에는 실제로 찍은 사진, 실제로 그린 그림 등 여러 방면으로 감정에 집중해서 작업을 진행하였습니다.',
+     b:[{row:['le-dev1','le-dev2','le-dev3','le-dev4']},{row:['le-dev5','le-dev6','le-dev7','le-dev8']}]}]},
+   {h:'Final Design', g:[{t:'멀리 보이는 목표물을 원으로 상징화하고, 끝없이 비어 있는 여백과 반복적인 움직임으로 채워지지 않는 욕망과 결핍을 담았습니다. 짙은 푸른색과 보라색을 중심으로, 해를 연상시키는 따뜻한 붉은색이 서서히 스며들도록 구성했습니다.',
+     b:[{img:'le-fog',cap:['Ver.1 Fog Field','해가 뜨기 전, 끝이 보이지 않는 새벽의 길']},
+        {row:['le-light','le-oil'],caps:[['Ver.2 Light','빛 너머로 잡힐듯한 욕망'],['Ver.3 Oil','거친 붓질과 질감으로 표현한 감정']]}]}]},
+   {h:'Application', g:[{t:'완성된 앨범 디자인은 음악 플레이어 화면에 적용해 실제 디지털 환경에서 어떻게 보이는지 또한 확인했습니다. 세 가지 디자인을 각각 목업으로 제작해 앨범의 분위기와 시각적 특징이 화면에서도 자연스럽게 이어지도록 구성했습니다.',
+     b:[{img:'le-app'}]}]},
+   {h:'Promotion Film', g:[{t:'커버를 움직이는 영상으로 확장해, 앨범의 분위기를 짧은 프로모션 영상으로 담았습니다.',
+     b:[{vid:'le-film', yt:'S2NX2GAIKxk', tall:1}]}]},
+  ]},
+ {id:'beyond-imagination', title:'Beyond Imagination', year:'2026', f:'motion', hero:'be-hero', card:'t-beyond',
+  cardDesc:'불안에서 지금으로 돌아오는 AI 단편 영상',
+  desc:'아직 일어나지 않은 일들을 미리 걱정하며 여러 가능성을 떠올리는 저의 모습에 주목했습니다. 복잡한 내면의 흐름을 ‘문’이라는 소재로 표현해, 문을 열 때마다 새로운 상황과 장면이 펼쳐지도록 이야기를 구성했습니다. 불확실한 미래에 머무르기보다 지금의 순간을 바라보는 것에 대한 메시지를 담았습니다.',
+  meta:[['Year','2026'],['Category','AI Film'],['Type','개인 작업'],['Tools','Runway · SUNO · After Effects']],
+  sec:[
+   {h:'Project', g:[{full:1, b:[{img:'be-project'}]}]},
+   {h:'Story Board', g:[
+     {t:'주인공의 표정과 시계, 반복적으로 기록하는 모습으로 미래에 대한 불안과 시간의 압박감을 담았습니다. 화면 어딘가의 그림자는 끊임없이 이어지는 내면의 생각을 암시합니다.', b:[{h3:'01 Anxiety'},{img:'be-s1'},{img:'be-s2'}]},
+     {t:'주인공은 그림자를 따라 문을 하나씩 열며 상상 속 상황과 마주합니다. 장면이 반복될수록 공간은 더 복잡해지고 고민은 깊어집니다.', b:[{h3:'02 Doors'},{img:'be-s3'},{img:'be-s4'}]},
+     {t:'결국 주인공은 문을 닫고 상상을 멈춥니다. 복잡했던 공간이 정리되고, 지금 서 있는 순간에 집중하게 됩니다.', b:[{h3:'03 Present'},{img:'be-s5'},{img:'be-s6'}]}]},
+   {h:'Final Film', g:[{t:'문을 열고, 결국 닫기까지. 스토리보드를 바탕으로 AI를 활용해, 불안에서 지금의 순간으로 돌아오는 주인공의 이야기를 하나의 영상으로 완성했습니다.',
+     b:[{vid:'be-film', yt:'SFRBWvxQKOY'}]}]},
+  ]},
+ {id:'awnd', title:'AWND', year:'2026', f:'branding', hero:'aw-hero', card:'t-awnd', cardDesc:'2093년 미래의 심해여행 브랜드',
+  desc:'2093년, 우주로 향하던 인류는 지구의 마지막 미개척지인 심해로 시선을 돌립니다. AWND는 이 설정에서 출발한 심해 탐사 여행 브랜드입니다. ‘AWE + BEYOND’, 경외를 뛰어넘는다는 이름처럼 빛이 닿지 않는 깊은 바다를 직접 경험하는 여정을, 예약부터 귀환까지 하나의 브랜드 경험으로 설계했습니다.',
+  meta:[['Year','2026'],['Category','Branding'],['Type','팀작업(4인)'],['Role','브랜딩 · 기획 · 패키지 · 굿즈 · 영상'],['Tools','C4D · After Effects']],
+  sec:[
+   {h:'Story', g:[{t:'브랜드의 상징은 AWND가 발견한 가상의 발광 생명체 ‘대왕너울해파리(Sublime Abyss)’입니다. 몸의 중심에서 시작된 푸른빛이 투명한 몸 전체로 번지는 모습에서 브랜드의 빛과 색을 가져왔습니다.', b:[{img:'aw-story'}]}]},
+   {h:'Brand', g:[{t:'익숙한 곳보다 아무도 가 보지 않은 곳에 끌리는 사람들, ‘Finder’를 타깃으로 정했습니다. 호기심으로 탐험하고 그 경험에서 경외를 느낀다는 핵심 가치를 슬로건 “First light in the deep.”에 담았습니다.', b:[{img:'aw-brand'}]}]},
+   {h:'Identity', g:[{t:'타입 로고와 심볼 로고, 그리고 해파리의 빛을 담은 Sublime Blue와 심해의 어둠을 담은 Sublime Deep 두 가지 컬러로 시스템을 구성했습니다. 지정 서체는 Wanted Sans입니다.', b:[{img:'aw-identity'}]}]},
+   {h:'Final', g:[{t:'포스터와 모션 포스터, 인스타그램, 웹과 앱, 티켓, 리플렛, 생물 도감, 웰컴 키트와 스티커, 잠수정과 잠수복 디자인까지 여행자가 만나는 모든 접점으로 브랜드를 확장했습니다.',
+     b:[{vid:'aw-film', yt:'o9vg0DD5emM'},{row:['aw-kit','aw-sticker']},{img:'aw-set'}]}]},
+  ]},
+ {id:'sisun', title:'시선이 놓인 곳', year:'2026', f:'graphics', hero:'si-hero', card:'t-sisun', cardDesc:'물건의 새로운 시선에서 본 사진 도록',
+  desc:'시선이 달라지면, 보이는 것도 달라집니다. 수업에서 함께 모은 사진들을 ‘누가 보느냐’가 아니라 ‘어디에서 보느냐’라는 질문으로 다시 엮은 사진 도록입니다. 컵 안의 물, 귤 속의 사과, 잔디 속 축구공처럼 사물의 자리에서 바라본 장면을 따라가며, 올려다보고 내려다보는 시선의 이동을 한 권의 책으로 구성했습니다.',
+  meta:[['Year','2026'],['Category','Editorial'],['Type','개인 작업'],['Tools','InDesign']],
+  sec:[
+   {h:'Concept', g:[{t:'“올려다본다면 보이는 건 뭘까, 내려다보면 보이는 건 뭘까.” 사람의 눈높이가 아닌 사물의 위치를 시선의 출발점으로 삼아, 같은 장면도 전혀 다르게 보이도록 사진을 분류하고 배열했습니다.', b:[{img:'si-cover'}]}]},
+   {h:'Layout', g:[{t:'페이지를 가로지르는 가는 사선으로 시선의 방향을 표시하고, 사진의 크기와 위치를 페이지마다 다르게 배치해 넘길 때마다 시선이 이동하는 느낌을 주었습니다. 흑백과 컬러 사진을 교차해 리듬을 만들고, 글은 작고 조용하게 두어 사진에 집중하도록 했습니다.',
+     b:[1,2,3,4,5,6].map(i=>({row:[`si-${i}a`,`si-${i}b`]}))}]},
+   {h:'Sequence', g:[{t:'바다를 바라보는 물컵, 하늘을 올려다본 곳, 민들레를 내려다본 곳으로 이어지는 흐름 끝에, 시선이 놓였던 열 개의 자리를 목록으로 모아 책을 마무리했습니다.', b:[{img:'si-colophon'}]}]},
+  ]},
+ {id:'solti-coco', title:'Solti Coco', year:'2026', f:'package', hero:'so-hero', card:'t-solti', cardDesc:'초코소금빵의 새로운 패키지 디자인',
+  desc:'자취를 시작하고 지친 하루를 마치면, 언덕 위 빵집에서 빵 하나를 사 들고 돌아가는 길이 작은 목표가 되었습니다. Solti Coco는 그 길 위의 설렘에서 출발한 초코소금빵 브랜드입니다. 빵을 고르고, 기다리고, 한 입 베어 무는 순간까지 이어지는 작은 행복을 패키지에 담아, 지친 하루의 끝에 달콤하고 따뜻한 쉼을 전하고자 했습니다.',
+  meta:[['Year','2026'],['Category','Branding · Package'],['Type','개인 작업'],['Role','브랜딩 · 패키지 · 캐릭터 · 굿즈'],['Tools','Illustrator']],
+  sec:[
+   {h:'Identity', g:[{t:'‘Salty’의 소금과 ‘Cocoa’의 초콜릿에서 이름을 가져와, 부드럽고 친근한 발음으로 달콤함과 짭짤함이 어우러진 맛을 표현했습니다. 소금빵을 닮은 구름 모양 캐릭터와 버터 한 조각 친구를 만들어, 손글씨 느낌의 로고와 함께 브랜드의 귀엽고 포근한 인상을 완성했습니다.',
+     ti:'so-pattern', tiEnd:1, b:[{img:'so-logo'},{img:'so-illust'}]}]},
+   {h:'Structure', g:[{t:'빵이 눌리지 않도록 단단하게 감싸는 박스와, 들고 다니기 편한 봉투형 패키지를 함께 설계했습니다. 박스를 열면 안쪽에 ‘솔티코코를 더 맛있게 즐기는 방법’이 그려져 있어, 여는 순간까지 브랜드 경험이 이어지도록 했습니다.', b:[{img:'so-dieline'}]}]},
+   {h:'Final Design', g:[{t:'설레며 빵을 사 들고 돌아가는 길, 커피와 함께 놓인 나른한 오후처럼 일상 속 한 장면에 패키지를 놓아 브랜드의 분위기를 보여주었습니다.',
+     b:[{img:'so-f1'}]}]},
+  ]},
+ {id:'multiverse', title:'멀티버스를 닫아라', year:'2025', f:'motion', hero:'mu-hero', card:'t-multi', cardDesc:'뮤지컬의 마지막 엔딩 무대영상 제작',
+  desc:'뮤지컬 넘버 ‘멀티버스를 닫아라’(4:12)를 3면 무대 영상으로 시각화한 팀 프로젝트입니다. 음원을 구간별로 분석해 소리의 성격마다 고유한 오브제를 만들고, 곡의 흐름에 맞춰 오브제가 등장하고 퍼지고 쏟아지도록 연출 시스템을 설계했습니다.',
+  meta:[['Year','2025'],['Category','3D Motion'],['Type','팀작업(4인)'],['Role','오브제 모션, 그래픽 노테이션 일부'],['Tools','C4D · After Effects']],
+  sec:[
+   {h:'Sound Analysis', g:[{t:'곡을 인트로, 벌스, 클라이맥스 1, 브릿지, 클라이맥스 2, 마무리의 6개 구간으로 나누고, 구간마다 감정의 변화와 악기 구성을 정리해 영상 흐름의 기준으로 삼았습니다.', b:[{img:'mu-sound'}]}]},
+   {h:'Motion Elements', g:[
+     {t:'소리마다 형태를 부여했습니다. 묵직한 남자 보컬은 볼륨감 있는 덩어리로, 강한 드럼 비트는 거대한 행성으로, 화음은 하나로 모이는 형태로, 높은 심벌즈는 뾰족한 결정체로 표현했습니다.', b:[{img:'mu-m1'},{img:'mu-m2'},{img:'mu-m3'}]},
+     {t:'오브제가 움직이는 방식도 음악에 맞춰 정했습니다. 등장, 텐션, 모빌, 패턴, 쾅, 회오리, 가득, 데굴 같은 연출을 만들고, 박자와 리듬에 따라 크기와 위치가 바뀌도록 설계했습니다.', b:[{img:'mu-m4'},{img:'mu-m5'},{img:'mu-m6'}]}]},
+   {h:'Final', g:[{t:'3면 무대를 기준으로 구간별 장면을 샘플링하고, 실제 공간에 투사해 설치 영상까지 완성했습니다.', b:[{img:'mu-final'}]}]},
+  ]},
+];
+
+/* 메인 카드 배치: 줄마다 12칸을 나눠 씀 (모든 줄 높이·간격 동일) */
+const CARDS = [
+ {p:'lonely-eyes', img:'t-le-fog', span:6, name:'LONELYEYES', d:'곡의 분위기와 감성을 담아낸 LP 디자인'},
+ {p:'lonely-eyes', img:'t-le-blue', span:6, name:'LONELYEYES', d:'곡의 분위기를 수작업으로 담아낸 LP 디자인'},
+ {p:'beyond-imagination', span:7}, {p:'awnd', span:5},
+ {p:'sisun', span:7}, {p:'solti-coco', span:5},
+ {p:'multiverse', span:12, ratio:'1791/403'},
+];
+
+const $ = s => document.querySelector(s);
+const view = $('#view');
+const byId = Object.fromEntries(P.map(p => [p.id, p]));
+let filter = 'all';
+
+function home(){
+  const cards = CARDS.map(c => {
+    if (c.soon) return `<div class="card soon rv" style="--span:${c.span}" data-f="${c.f}"><div class="ph">Coming soon</div><div class="tx"><b>${c.name}</b>${c.year}<br><span>${c.d}</span></div></div>`;
+    const p = byId[c.p];
+    return `<a class="card rv" href="#${p.id}" data-go="${p.id}" style="--span:${c.span}${c.ratio ? `;--h:auto;--ratio:${c.ratio}` : ''}" data-f="${p.f}">
+      <div class="ph"><img src="${A(c.img || p.card)}" alt="${p.title}" loading="lazy"></div>
+      <div class="tx"><b>${c.name || p.title}</b>${p.year}<br><span>${c.d || p.cardDesc}</span></div></a>`;
+  }).join('');
+  const fs = [['all','ALL'],['graphics','GRAPHICS'],['branding','BRANDING'],['package','PACKAGE'],['motion','MOTION']];
+  view.innerHTML = `
+  <section class="hero">
+    <div><h1>JH.SELECTED<br>VISUALS</h1><p>PARK JUHYE — DESIGNER / 2026</p></div>
+    <div class="mo"><i></i><i></i><i></i><i></i><b></b><b></b><video src="assets/hero-line.mp4" autoplay muted loop playsinline aria-label="원에서 삼각형, 사각형, 직선으로 바뀌는 선 모션"></video></div>
+  </section>
+  <div class="filters" role="group" aria-label="작업 분류">${fs.map(([k,l]) => `<button data-filter="${k}" aria-pressed="${k===filter}">${l}</button>`).join('')}</div>
+  <section class="grid" id="grid">${cards}</section>`;
+  applyFilter();
+}
+
+function applyFilter(){
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', filter !== 'all' && c.dataset.f !== filter));
+  document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === filter));
+}
+
+function block(b){
+  if (b.h3) return `<h3>${b.h3}</h3>`;
+  if (b.img) return `<figure style="margin:0" class="rv"><img src="${A(b.img)}" alt="" loading="lazy">${b.cap ? `<div class="cap"><b>${b.cap[0]}</b>— ${b.cap[1]}</div>` : ''}</figure>`;
+  if (b.row) return `<div class="row rv" style="--n:${b.row.length}">${b.row.map((r,i) => `<figure style="margin:0"><img src="${A(r)}" alt="" loading="lazy">${b.caps ? `<div class="cap"><b>${b.caps[i][0]}</b>— ${b.caps[i][1]}</div>` : ''}</figure>`).join('')}</div>`;
+  if (b.vid) {
+    // 처음엔 썸네일만 보여주고(가벼움), 누르는 순간 유튜브 플레이어로 교체
+    if (CAN_EMBED) return `<button class="vid rv${b.tall ? ' tall' : ''}" data-yt="${b.yt}" aria-label="영상 재생"><img src="${A(b.vid)}" alt="영상 미리보기" loading="lazy"><div class="play"><span>▶</span></div></button>`;
+    return `<a class="vid rv" href="https://www.youtube.com/watch?v=${b.yt}" target="_blank" rel="noopener" aria-label="유튜브에서 영상 재생"><img src="${A(b.vid)}" alt="영상 미리보기" loading="lazy"><div class="play"><span>▶</span></div></a>`;
+  }
+  return '';
+}
+
+function detail(p){
+  const secs = p.sec.map(s => `<section class="sec"><h2>${s.h}</h2>${s.g.map(g => `
+     <div class="grp${g.full ? ' full' : ''}"><div class="blocks">${g.b.map(block).join('')}</div>
+     ${g.full ? '' : `<aside class="rv${g.tiEnd ? ' end' : ''}">${g.t ? `<p style="margin:0">${g.t}</p>` : ''}${g.ti ? `<img src="${A(g.ti)}" alt="" loading="lazy">` : ''}</aside>`}</div>`).join('')}</section>`).join('');
+  view.innerHTML = `
+  <div class="d-hero"><img src="${A(p.hero)}" alt="${p.title} 대표 이미지"></div>
+  <section class="intro">
+    <div class="rv"><h1>${p.title}</h1><p class="by">PARK JUHYE — DESIGNER / ${p.year}</p><p class="desc">${p.desc}</p></div>
+    <dl class="meta rv">${p.meta.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  </section>${secs}`;
+}
+
+function about(){
+  const dos = [['graphics','GRAPHICS','시각적 요소를 활용해 생각과 메시지를 전달하는 디자인'],['branding','BRANDING','브랜드만의 정체성과 이야기를 시각적으로 표현하는 디자인'],
+               ['package','PACKAGE','제품의 가치와 경험을 담아내는 패키지 디자인'],['motion','MOTION','움직임과 시간의 흐름으로 이야기를 전달하는 영상 디자인']];
+  view.innerHTML = `
+  <section class="ab-hero">
+    <div class="rv"><h1>JH.SELECTED VISUALS</h1><p>PARK JUHYE — DESIGNER / 2026</p></div>
+    <figure class="rv"><img src="${A('about-photo')}" alt="박주혜 프로필 사진"><figcaption>HELLO,<br>I’M PARKJUHYE.</figcaption></figure>
+  </section>
+  <section class="ab rv"><h2>INTRODUCTION</h2>
+    <div><h3>Design begins with a different perspective.</h3>
+    <p style="margin:0">저는 행복한 디자인을 추구하는 사람입니다.<br>일상 속 익숙한 장면에서 새로운 가능성을 발견하고, 작은 생각에서 출발해 저만의 시각으로 표현하는 것을 좋아합니다.<br>때로는 사소한 관찰이 새로운 아이디어가 되고, 서로 다른 요소들이 만나 예상하지 못한 결과를 만들어냅니다.<br>저는 이러한 발견과 시도의 과정을 통해 평범한 것에 새로운 의미를 더하고자 합니다.<br>다양한 시각적 접근과 표현 방식을 탐구하며 생각을 하나의 결과물로 구체화하고, 그 안에 저만의 관점과 이야기를 담아냅니다.</p></div>
+    <span class="k">소개</span></section>
+  <section class="ab rv"><h2>EDUCATION</h2>
+    <div class="edu"><div><span>2026–2028</span><span>한경국립대학교<small>시각미디어디자인전공 · 재학 중</small></span></div>
+    <div><span>2022–2025</span><span>동서대학교<small>디지털 미디어디자인 전공 · 자퇴</small></span></div></div>
+    <span class="k">학력</span></section>
+  <section class="ab rv"><h2>WHAT I DO</h2>
+    <div class="do">${dos.map(([k,l,d]) => `<a href="#home" data-go="home" data-setfilter="${k}"><b>${l}</b><span>${d}</span><em>바로가기 →</em></a>`).join('')}</div>
+    <span class="k"></span></section>`;
+}
+
+/* ── 화면 전환 ── */
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let busy = false, current = null, prev = null;
+
+function render(route){
+  prev = current; current = route;
+  if (route === 'about') about();
+  else if (byId[route]) detail(byId[route]);
+  else { current = 'home'; home(); }
+  window.scrollTo({top:0, behavior:'instant'});
+  document.title = route === 'about' ? 'About — JH.Selected Visuals' : byId[route] ? `${byId[route].title} — JH.Selected Visuals` : 'JH.Selected Visuals';
+  $('#back').classList.toggle('show', current !== 'home');
+  reveal();
+}
+
+const ease = 'cubic-bezier(.65,0,.2,1)';
+const parts = () => [view, $('.cta'), $('footer')];          // 바뀌는 영역 (헤더는 그대로)
+const fade = (from, to, ms) => Promise.all(parts().map(el =>
+  el.animate([from, to], {duration: ms, easing: ease, fill: 'forwards'}).finished));
+
+async function go(route, srcImg){
+  if (busy || route === current) { if (route === current) window.scrollTo({top:0, behavior:'smooth'}); return; }
+  busy = true;
+  const push = () => { if (location.hash.slice(1) !== route) history.pushState(null, '', '#' + route); };
+  if (still) { render(route); push(); busy = false; return; }
+
+  if (srcImg) {
+    /* ① 카드 이미지 전환: 누른 이미지가 그 자리에서 떠올라 화면 위쪽(상세 대표 이미지 자리)까지 커짐 */
+    const r = srcImg.getBoundingClientRect();
+    const z = document.createElement('div');
+    const heroSrc = byId[route] ? A(byId[route].hero) : '';
+    z.className = 'zoom';
+    // 카드 이미지 위에 상세 대표 이미지를 겹쳐 두고, 커지는 동안 서서히 바꿔치기 → 도착하면 실제 대표 이미지와 딱 일치
+    z.innerHTML = `<img src="${srcImg.currentSrc || srcImg.src}" alt=""><img class="to" src="${heroSrc}" alt="" style="opacity:0">`;
+    Object.assign(z.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+    document.body.append(z);
+    const heroH = Math.min(760, Math.max(320, innerWidth * .52));   // .d-hero 높이와 같은 계산
+    fade({opacity: 1}, {opacity: 0}, 350);                           // 나머지 화면은 살짝 사라짐
+    z.querySelector('.to').animate([{opacity: 0}, {opacity: 0, offset: .35}, {opacity: 1}], {duration: 750, easing: 'ease', fill: 'forwards'});
+    await z.animate([
+      {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'},
+      {left: '0px', top: '0px', width: innerWidth + 'px', height: heroH + 'px'}
+    ], {duration: 750, easing: ease, fill: 'forwards'}).finished;
+    render(route); push();
+    parts().forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    fade({opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}, 600);
+    await wait(80); z.remove();   // 같은 그림이 같은 자리에 있으므로 바로 걷어도 티가 안 남
+  } else {
+    /* ② 메뉴·뒤로가기 전환: 위로 살짝 빠지며 사라졌다가 아래에서 올라오며 나타남 */
+    await fade({opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(-16px)'}, 300);
+    render(route); push();
+    await fade({opacity: 0, transform: 'translateY(24px)'}, {opacity: 1, transform: 'none'}, 550);
+  }
+  parts().forEach(el => el.getAnimations().forEach(a => a.cancel()));   // transform을 남기지 않아야 고정 버튼 위치가 안 틀어짐
+  busy = false;
+}
+
+/* 스크롤하면 요소가 아래에서 떠오름 */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+function reveal(){ document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el)); }
+
+/* 클릭 처리: data-go가 있는 링크는 전부 전환 효과로 이동 */
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-filter]');
+  if (f) { filter = f.dataset.filter; applyFilter(); return; }
+  const v = e.target.closest('.vid[data-yt]');
+  if (v && !v.classList.contains('on')) { play(v); return; }
+  const a = e.target.closest('[data-go]');
+  if (!a) return;
+  e.preventDefault();
+  if (a.dataset.setfilter) filter = a.dataset.setfilter;
+  go(a.dataset.go, a.classList.contains('card') ? a.querySelector('img') : null);
+});
+
+/* 영상 재생: 썸네일 자리에 유튜브 플레이어를 넣고 바로 재생 */
+function play(v){
+  const id = v.dataset.yt;
+  v.classList.add('on');
+  v.insertAdjacentHTML('afterend', `<a class="ytlink" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">영상이 안 나오면 유튜브에서 보기 ↗</a>`);
+  v.insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}" title="영상" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>`);
+}
+/* 유튜브를 페이지 안에 넣는 걸 막는 환경(claude.ai 미리보기 등)이면 안내 + 유튜브 링크로 대체 */
+document.addEventListener('securitypolicyviolation', e => {
+  if (!/youtube/.test(e.blockedURI)) return;
+  document.querySelectorAll('.vid.on').forEach(v => {
+    if (v.querySelector('.note')) return;
+    v.querySelector('iframe')?.remove();
+    v.insertAdjacentHTML('beforeend', `<div class="note">이 미리보기 화면에서는 유튜브 재생이 막혀 있어요.<a href="https://www.youtube.com/watch?v=${v.dataset.yt}" target="_blank" rel="noopener">유튜브에서 보기 ↗</a></div>`);
+  });
+});
+document.querySelectorAll('a.insta').forEach(a => a.href = INSTAGRAM);
+$('#back').addEventListener('click', () => go(prev && prev !== current ? prev : 'home'));
+$('#toTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+addEventListener('scroll', () => $('#toTop').classList.toggle('show', scrollY > 600), {passive:true});
+addEventListener('popstate', () => go(location.hash.slice(1) || 'home'));
+
+render(location.hash.slice(1) || 'home');
+}
+</script>
+</body>
+</html>
